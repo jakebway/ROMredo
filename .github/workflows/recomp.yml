@@ -1,0 +1,47 @@
+name: Build a recomp IPA
+# Same route as PadMint's own "Build a game for iPhone and iPad" workflow. The ROMredo app starts it;
+# nothing of yours is uploaded, because these games take your ROM inside the finished app.
+run-name: "recomp ${{ inputs.game }} ${{ inputs.request }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: PadMint game id (see catalog/padmint.json)
+        required: true
+        type: string
+      request:
+        description: Tag the app uses to find this run
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 300
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+      GAME: ${{ inputs.game }}
+      PADMINT_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+    steps:
+      - name: Get PadMint (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: chrissotraidis/padmint
+          ref: 24d26a298a95bf692c0d6f68006e906dc3f2655d
+          persist-credentials: false
+      - name: Build the game on this Mac
+        run: |
+          xcodebuild -version
+          PADMINT_HOME="$RUNNER_TEMP/padmint" /usr/bin/python3 scripts/github-build.py "$GAME" --out "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recomp-${{ inputs.game }}
+          path: ${{ runner.temp }}/out/*.ipa
+          retention-days: 1
+          if-no-files-found: error

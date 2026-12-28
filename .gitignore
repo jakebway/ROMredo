@@ -1,0 +1,11 @@
+build/
+app_packages/
+Python.xcframework/
+python.tar.gz
+out/
+*.xcodeproj
+__pycache__/
+*.nds
+*.gba
+*.z64
+*.iso

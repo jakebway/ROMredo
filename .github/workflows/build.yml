@@ -1,0 +1,72 @@
+name: Build ROMredo IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "python/**", "scripts/**", "catalog/padmint.json", "Assets.xcassets/**", "tests/**", "project.yml", "padmint.ref", ".github/workflows/build.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app
+  cancel-in-progress: true
+
+env:
+  PY_SUPPORT: https://github.com/beeware/Python-Apple-support/releases/download/3.13-b14/Python-3.13-iOS-support.b14.tar.gz
+  PY_SHA256: 8b5cb76ef8d8a2946052479358eeec9d54b4496cb60920e175ec1489b5cf7963
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the newest stable Xcode
+        run: |
+          SEL=$(ls -d /Applications/Xcode*.app | grep -viE 'beta|rc|preview' | sort -V | tail -1)
+          sudo xcode-select -s "$SEL/Contents/Developer"
+          xcodebuild -version
+      - name: Fetch Python for iOS
+        run: |
+          curl -fsSL -o python.tar.gz "$PY_SUPPORT"
+          echo "$PY_SHA256  python.tar.gz" | shasum -a 256 -c -
+          tar xzf python.tar.gz Python.xcframework
+      - name: Vendor patchers
+        run: |
+          python3 scripts/vendor.py
+          mkdir -p build && rm -rf build/python_app && cp -R python build/python_app
+          find build/python_app -name __pycache__ -prune -exec rm -rf {} +
+      - name: Test the patch engine
+        run: |
+          brew install xdelta
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_engine.py
+      - name: Build
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project ROMredo.xcodeproj -scheme ROMredo -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package unsigned IPA
+        run: |
+          APP=build/dd/Build/Products/Release-iphoneos/ROMredo.app
+          test -d "$APP/python/lib"
+          test -f "$APP/python_app/romredo/engine.py"
+          test -d "$APP/app_packages/onescreen"
+          mkdir -p out/Payload && cp -R "$APP" out/Payload/
+          (cd out && zip -qry ROMredo.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ROMredo-ipa
+          path: out/ROMredo.ipa
+      - name: Replace the release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest out/ROMredo.ipa --target "$GITHUB_SHA" --title "ROMredo (build ${{ github.run_number }})" \
+            --notes "Unsigned IPA. Sign and install with FlareStore."

@@ -1,0 +1,552 @@
+[
+ {
+  "id": "agepad",
+  "name": "AgePad",
+  "game": "Age of Empires II: Definitive Edition (PC, Mac edition on Steam)",
+  "repo": "https://github.com/chrissotraidis/agepad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/agepad#get-agepad"
+ },
+ {
+  "id": "annepad",
+  "name": "AnnePad",
+  "game": "Pok\u00e9mon Stadium (N64)",
+  "repo": "https://github.com/chrissotraidis/annepad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NPOE"
+  ],
+  "help": "https://github.com/chrissotraidis/annepad#get-annepad"
+ },
+ {
+  "id": "ballpad",
+  "name": "BallPad",
+  "game": "Super Mario Strikers (GameCube)",
+  "repo": "https://github.com/chrissotraidis/ballpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "G4QE01"
+  ],
+  "help": "https://github.com/chrissotraidis/ballpad#experimental-preview"
+ },
+ {
+  "id": "bananapad",
+  "name": "BananaPad",
+  "game": "Donkey Kong 64 (N64)",
+  "repo": "https://github.com/chrissotraidis/bananapad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NDOE"
+  ],
+  "help": "https://github.com/chrissotraidis/bananapad#get-started"
+ },
+ {
+  "id": "barrelpad",
+  "name": "BarrelPad",
+  "game": "Diddy Kong Racing (N64)",
+  "repo": "https://github.com/chrissotraidis/barrelpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "NDYE"
+  ],
+  "help": "https://github.com/chrissotraidis/barrelpad#get-started"
+ },
+ {
+  "id": "bearbirdpad",
+  "name": "BearBirdPad",
+  "game": "Banjo-Kazooie (N64)",
+  "repo": "https://github.com/chrissotraidis/bearbirdpad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NBKE"
+  ],
+  "help": "https://github.com/chrissotraidis/bearbirdpad#developer-preview"
+ },
+ {
+  "id": "bellpad",
+  "name": "BellPad",
+  "game": "Animal Crossing (GameCube)",
+  "repo": "https://github.com/chrissotraidis/bellpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "GAFE01"
+  ],
+  "help": "https://github.com/chrissotraidis/bellpad#get-bellpad"
+ },
+ {
+  "id": "bluewake",
+  "name": "BlueWake",
+  "game": "The Legend of Zelda: The Wind Waker (GameCube)",
+  "repo": "https://github.com/chrissotraidis/bluewake",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "GZLE01"
+  ],
+  "help": "https://github.com/chrissotraidis/bluewake#install"
+ },
+ {
+  "id": "brawlerpad",
+  "name": "BrawlerPad",
+  "game": "Super Smash Bros. (N64)",
+  "repo": "https://github.com/chrissotraidis/brawlerpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "NALE"
+  ],
+  "help": "https://github.com/chrissotraidis/brawlerpad#get-started"
+ },
+ {
+  "id": "caesarpad",
+  "name": "CaesarPad",
+  "game": "Caesar III (PC)",
+  "repo": "https://github.com/chrissotraidis/caesarpad",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/caesarpad/blob/main/docs/INSTALL_IPA.md"
+ },
+ {
+  "id": "ctrpad",
+  "name": "CTRPad",
+  "game": "Crash Team Racing (PlayStation)",
+  "repo": "https://github.com/chrissotraidis/ctrpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/ctrpad#get-ctrpad"
+ },
+ {
+  "id": "daggerpad",
+  "name": "DaggerPad",
+  "game": "The Elder Scrolls II: Daggerfall (PC)",
+  "repo": "https://github.com/chrissotraidis/daggerpad",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/daggerpad#get-started"
+ },
+ {
+  "id": "darkpad",
+  "name": "DarkPad",
+  "game": "Perfect Dark (N64)",
+  "repo": "https://github.com/chrissotraidis/darkpad",
+  "ios": true,
+  "github": true,
+  "private": true,
+  "codes": [
+   "NPDE"
+  ],
+  "help": "https://github.com/chrissotraidis/darkpad#get-darkpad"
+ },
+ {
+  "id": "deviltouch",
+  "name": "DevilTouch",
+  "game": "Diablo (PC)",
+  "repo": "https://github.com/chrissotraidis/deviltouch",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/deviltouch#install-on-an-ipad"
+ },
+ {
+  "id": "dinopad",
+  "name": "DinoPad",
+  "game": "Dinosaur Planet (N64 prototype)",
+  "repo": "https://github.com/chrissotraidis/dinopad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NDPE"
+  ],
+  "help": "https://github.com/chrissotraidis/dinopad#playing-dinopad"
+ },
+ {
+  "id": "ectopad",
+  "name": "EctoPad",
+  "game": "Metroid Prime (GameCube)",
+  "repo": "https://github.com/chrissotraidis/ectopad",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/ectopad"
+ },
+ {
+  "id": "emeraldtablet",
+  "name": "Emerald Tablet",
+  "game": "Pharaoh + Cleopatra (PC)",
+  "repo": "https://github.com/chrissotraidis/emeraldtablet",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/emeraldtablet#get-emerald-tablet"
+ },
+ {
+  "id": "etpad",
+  "name": "ETPad",
+  "game": "Wolfenstein: Enemy Territory (ET: Legacy)",
+  "repo": "https://github.com/chrissotraidis/etpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/etpad#get-etpad"
+ },
+ {
+  "id": "f0x",
+  "name": "F0X",
+  "game": "F-Zero X (N64)",
+  "repo": "https://github.com/chrissotraidis/f0x",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/f0x#first-launch"
+ },
+ {
+  "id": "galaxypad",
+  "name": "GalaxyPad",
+  "game": "Super Mario Galaxy (Wii)",
+  "repo": "https://github.com/chrissotraidis/galaxypad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "RMGE01"
+  ],
+  "help": "https://github.com/chrissotraidis/galaxypad#get-galaxypad"
+ },
+ {
+  "id": "goldenpad",
+  "name": "GoldenPad",
+  "game": "GoldenEye 007 (N64)",
+  "repo": "https://github.com/chrissotraidis/goldenpad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NGEE"
+  ],
+  "help": "https://github.com/chrissotraidis/goldenpad#play-on-iphone-or-ipad"
+ },
+ {
+  "id": "harkinianpad",
+  "name": "HarkinianPad",
+  "game": "The Legend of Zelda: Ocarina of Time (N64)",
+  "repo": "https://github.com/chrissotraidis/harkinianpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "CZLE"
+  ],
+  "help": "https://github.com/chrissotraidis/harkinianpad#get-harkinianpad"
+ },
+ {
+  "id": "kartpad",
+  "name": "KartPad",
+  "game": "Mario Kart Wii (Wii)",
+  "repo": "https://github.com/chrissotraidis/kartpad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "RMCP01"
+  ],
+  "help": "https://github.com/chrissotraidis/kartpad"
+ },
+ {
+  "id": "kidpad",
+  "name": "KidPad",
+  "game": "Kid Pix (PC)",
+  "repo": "https://github.com/chrissotraidis/kidpad",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/kidpad#create-a-local-unsigned-ipa"
+ },
+ {
+  "id": "lemonaderemixed",
+  "name": "Lemonade Remixed",
+  "game": "Lemonade Tycoon Deluxe (Windows)",
+  "repo": "https://github.com/chrissotraidis/lemonaderemixed",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/lemonaderemixed#get-the-game"
+ },
+ {
+  "id": "maskpad",
+  "name": "MaskPad",
+  "game": "The Legend of Zelda: Majora's Mask (N64)",
+  "repo": "https://github.com/chrissotraidis/maskpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "NZSE"
+  ],
+  "help": "https://github.com/chrissotraidis/maskpad#get-started"
+ },
+ {
+  "id": "meleepad",
+  "name": "MeleePad",
+  "game": "Super Smash Bros. Melee (GameCube)",
+  "repo": "https://github.com/chrissotraidis/meleepad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "GALE01"
+  ],
+  "help": "https://github.com/chrissotraidis/meleepad#get-meleepad"
+ },
+ {
+  "id": "montezumasreturn",
+  "name": "Montezuma's Return!",
+  "game": "Montezuma's Return! (Windows)",
+  "repo": "https://github.com/chrissotraidis/montezumasreturn",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/montezumasreturn/blob/main/docs/BUILD_AND_PLAY.md"
+ },
+ {
+  "id": "nightpad",
+  "name": "NightPad",
+  "game": "007: Nightfire (Xbox)",
+  "repo": "https://github.com/chrissotraidis/nightpad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/nightpad#get-nightpad"
+ },
+ {
+  "id": "openrct2touch",
+  "name": "OpenRCT2 Touch",
+  "game": "RollerCoaster Tycoon 2 (PC)",
+  "repo": "https://github.com/chrissotraidis/OpenRCT2Touch",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/OpenRCT2Touch#bring-your-own-game-data"
+ },
+ {
+  "id": "openttdpad",
+  "name": "OpenTTDPad",
+  "game": "OpenTTD (Transport Tycoon Deluxe)",
+  "repo": "https://github.com/chrissotraidis/OpenTTDPad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/OpenTTDPad#get-openttdpad"
+ },
+ {
+  "id": "ottsel",
+  "name": "Ottsel",
+  "game": "Jak and Daxter: The Precursor Legacy (PS2)",
+  "repo": "https://github.com/chrissotraidis/ottsel",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/ottsel#get-ottsel"
+ },
+ {
+  "id": "paperpad",
+  "name": "PaperPad",
+  "game": "Paper Mario (N64)",
+  "repo": "https://github.com/chrissotraidis/paperpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "NMQE"
+  ],
+  "help": "https://github.com/chrissotraidis/paperpad#get-paperpad"
+ },
+ {
+  "id": "peonpad",
+  "name": "PeonPad",
+  "game": "Warcraft II (PC)",
+  "repo": "https://github.com/chrissotraidis/peonpad",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/peonpad/blob/main/docs/INSTALL_IPA.md"
+ },
+ {
+  "id": "projectreach",
+  "name": "HaloPad",
+  "game": "Halo: Combat Evolved (Xbox) or Halo: Custom Edition (PC)",
+  "repo": "https://github.com/chrissotraidis/projectreach",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/projectreach#build-and-install"
+ },
+ {
+  "id": "ratouch",
+  "name": "RAtouch",
+  "game": "Command & Conquer: Red Alert (PC)",
+  "repo": "https://github.com/chrissotraidis/ratouch",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/ratouch#unsigned-ipa"
+ },
+ {
+  "id": "ringpad",
+  "name": "RingPad",
+  "game": "Sonic Adventure (Dreamcast)",
+  "repo": "https://github.com/chrissotraidis/ringpad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/ringpad#get-ringpad"
+ },
+ {
+  "id": "snappad",
+  "name": "SnapPad",
+  "game": "Pok\u00e9mon Snap (N64)",
+  "repo": "https://github.com/chrissotraidis/snappad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NPFE"
+  ],
+  "help": "https://github.com/chrissotraidis/snappad#get-snappad"
+ },
+ {
+  "id": "spaghettipad",
+  "name": "SpaghettiPad",
+  "game": "Mario Kart 64 (N64)",
+  "repo": "https://github.com/chrissotraidis/spaghettipad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "NKTE"
+  ],
+  "help": "https://github.com/chrissotraidis/spaghettipad#get-spaghettipad"
+ },
+ {
+  "id": "squirrelpad",
+  "name": "SquirrelPad",
+  "game": "Conker's Bad Fur Day (N64)",
+  "repo": "https://github.com/chrissotraidis/squirrelpad",
+  "ios": true,
+  "github": false,
+  "private": false,
+  "codes": [
+   "NFUE"
+  ],
+  "help": "https://github.com/chrissotraidis/squirrelpad#get-squirrelpad"
+ },
+ {
+  "id": "starshippad",
+  "name": "StarshipPad",
+  "game": "Star Fox 64 (N64)",
+  "repo": "https://github.com/chrissotraidis/starshippad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "NFXE"
+  ],
+  "help": "https://github.com/chrissotraidis/starshippad#get-started"
+ },
+ {
+  "id": "sunpad",
+  "name": "SunPad",
+  "game": "Super Mario Sunshine (GameCube)",
+  "repo": "https://github.com/chrissotraidis/sunpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [
+   "GMSE01"
+  ],
+  "help": "https://github.com/chrissotraidis/sunpad#get-sunpad"
+ },
+ {
+  "id": "theftpad",
+  "name": "TheftPad",
+  "game": "Grand Theft Auto 2 (PC)",
+  "repo": "https://github.com/chrissotraidis/theftpad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/theftpad#get-theftpad"
+ },
+ {
+  "id": "tribespad",
+  "name": "TribesPad",
+  "game": "Tribes 2 (PC), Starsiege: Tribes 1.41 and Tribes: Vengeance",
+  "repo": "https://github.com/chrissotraidis/tribespad",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/tribespad#get-tribespad"
+ },
+ {
+  "id": "utp",
+  "name": "UTP",
+  "game": "Unreal Tournament (PC)",
+  "repo": "https://github.com/chrissotraidis/utp",
+  "ios": true,
+  "github": true,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/utp#getting-the-game-files"
+ },
+ {
+  "id": "vaultpad",
+  "name": "VaultPad",
+  "game": "Fallout 2 (PC)",
+  "repo": "https://github.com/chrissotraidis/vaultpad",
+  "ios": false,
+  "github": false,
+  "private": false,
+  "codes": [],
+  "help": "https://github.com/chrissotraidis/vaultpad#install-on-an-ipad"
+ }
+]

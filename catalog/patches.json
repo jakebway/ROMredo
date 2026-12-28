@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1screenhgss",
+    "name": "1ScreenHGSS",
+    "blurb": "Play HeartGold / SoulSilver on a single screen. Tested by its author on French SS/HG and US HG.",
+    "page": "https://github.com/yabi4/1ScreenHGSS",
+    "codes": ["IPK", "IPG"],
+    "engine": "1screenhgss"
+  },
+  {
+    "id": "nsmb-coop",
+    "name": "NSMB DS Co-Op",
+    "blurb": "Two-player co-op through New Super Mario Bros.",
+    "page": "https://github.com/ShaneDoyle/nsmb-coop",
+    "codes": ["A2D"],
+    "github": "ShaneDoyle/nsmb-coop"
+  }
+]
