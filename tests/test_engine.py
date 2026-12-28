@@ -145,7 +145,16 @@ class HandMade(Base):
         nds = bytearray(0x200)
         nds[0:11] = b"POKEMON HG\0"
         nds[12:16] = b"IPKE"
+        nds[0xC0:0xC8] = identify.GBA_LOGO          # real DS carts carry the logo here
         self.assertEqual(identify.identify(self.file("a.nds", bytes(nds)))["console"], "Nintendo DS")
+        for name in ("a.nds", "renamed.bin"):
+            info = identify.identify(self.file(name, bytes(nds)))
+            self.assertEqual((info["console"], info["code"]), ("Nintendo DS", "IPKE"))
+        gba = bytearray(0x200)
+        gba[4:12] = identify.GBA_LOGO
+        gba[0xAC:0xB0] = b"BPEE"
+        info = identify.identify(self.file("a.gba", bytes(gba)))
+        self.assertEqual((info["console"], info["code"]), ("Game Boy Advance", "BPEE"))
         n64 = bytearray(0x40)
         n64[:4] = b"\x80\x37\x12\x40"
         n64[0x3B:0x3F] = b"CZLE"

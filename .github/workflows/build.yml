@@ -57,6 +57,17 @@ jobs:
           test -f "$APP/python_app/romredo/engine.py"
           test -d "$APP/app_packages/onescreen"
           mkdir -p out/Payload && cp -R "$APP" out/Payload/
+          # The iPhone Duo gives the whole screen only to apps marked as built with SDK 27.1 or later
+          # (same step as Duoize's build-ipa.sh).
+          BIN=out/Payload/ROMredo.app/ROMredo
+          PL=out/Payload/ROMredo.app/Info.plist
+          SDK=$(xcrun vtool -show-build "$BIN" | awk '/ sdk/{print $2; exit}')
+          if [ "$(printf '%s\n27.1\n' "$SDK" | sort -V | head -1)" != 27.1 ]; then
+            xcrun vtool -set-build-version ios 17.0 27.1 -replace -output "$BIN.new" "$BIN"
+            mv "$BIN.new" "$BIN" && chmod +x "$BIN"
+            /usr/libexec/PlistBuddy -c "Set :DTPlatformVersion 27.1" -c "Set :DTSDKName iphoneos27.1" "$PL"
+          fi
+          xcrun vtool -show-build "$BIN" | grep -E "sdk 27"
           (cd out && zip -qry ROMredo.ipa Payload)
       - uses: actions/upload-artifact@v4
         with:

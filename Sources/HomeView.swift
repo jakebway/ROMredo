@@ -17,7 +17,7 @@ struct HomeView: View {
                                 choices.frame(maxWidth: 300)
                             }
                         } else {
-                            VStack(spacing: 28) { cartridge; choices }.frame(maxWidth: 420)
+                            VStack(spacing: 28) { cartridge; choices }.frame(maxWidth: 520)
                         }
                     }
                     .padding(24)

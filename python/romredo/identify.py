@@ -4,6 +4,7 @@ import zlib
 import hashlib
 
 GB_LOGO = bytes.fromhex("ceed6666cc0d000b")
+# The same Nintendo logo is on GBA and DS carts: at 0x04 on a GBA, at 0xC0 on a DS.
 GBA_LOGO = bytes.fromhex("24ffae51699aa221")
 
 
@@ -32,14 +33,14 @@ def console_of(head, ext, size):
         elif h[0] == 0x40:
             h = bytearray(b"".join(bytes(h[i:i + 4][::-1]) for i in range(0, 0x40, 4)))
         return "Nintendo 64", _text(bytes(h[0x20:0x34])), _text(bytes(h[0x3B:0x3F]))
-    if head[0xC0:0xC8] == GBA_LOGO[:8] or head[4:12] == GBA_LOGO:
+    if head[4:12] == GBA_LOGO:
         return "Game Boy Advance", _text(head[0xA0:0xAC]), _text(head[0xAC:0xB0])
     if head[0x104:0x10C] == GB_LOGO:
         color = head[0x143] in (0x80, 0xC0)
         return ("Game Boy Color" if color else "Game Boy"), _text(head[0x134:0x143]), ""
     if head[:4] == b"NES\x1a":
         return "NES", "", ""
-    if ext in (".nds", ".dsi", ".srl") or head[0xC0:0xC8] == GBA_LOGO:
+    if head[0xC0:0xC8] == GBA_LOGO or ext in (".nds", ".dsi", ".srl"):
         return "Nintendo DS", _text(head[0:12]), _text(head[12:16])
     for base in (0x7FC0, 0xFFC0, 0x81C0, 0x101C0):
         if base + 0x20 <= len(head):
