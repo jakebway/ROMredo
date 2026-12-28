@@ -1,0 +1,42 @@
+name: Smoke test (manual branch)
+on:
+  push:
+    branches: [smoke]
+permissions:
+  contents: read
+jobs:
+  sim:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and launch in a simulator
+        run: |
+          set -x
+          SEL=$(ls -d /Applications/Xcode*.app | grep -viE 'beta|rc|preview' | sort -V | tail -1)
+          sudo xcode-select -s "$SEL/Contents/Developer"
+          curl -fsSL -o python.tar.gz https://github.com/beeware/Python-Apple-support/releases/download/3.13-b14/Python-3.13-iOS-support.b14.tar.gz
+          tar xzf python.tar.gz Python.xcframework
+          python3 scripts/vendor.py
+          mkdir -p build && cp -R python build/python_app
+          brew install xcodegen
+          xcodegen generate
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID"
+          xcodebuild -project ROMredo.xcodeproj -scheme ROMredo -sdk iphonesimulator -destination "id=$UDID" \
+            -derivedDataPath build/dd ARCHS=arm64 CODE_SIGN_IDENTITY=- build | tail -20
+          xcrun simctl install "$UDID" build/dd/Build/Products/Debug-iphonesimulator/ROMredo.app
+          mkdir shots
+          xcrun simctl launch "$UDID" com.jakebway.romredo; sleep 8; xcrun simctl io "$UDID" screenshot shots/empty.png
+          xcrun simctl terminate "$UDID" com.jakebway.romredo
+          xcrun simctl launch "$UDID" com.jakebway.romredo -selftest; sleep 30
+          xcrun simctl io "$UDID" screenshot shots/inserted.png
+          DATA=$(xcrun simctl get_app_container "$UDID" com.jakebway.romredo data)
+          cp "$DATA/Documents/selftest.txt" shots/ || echo "no report"
+          cat shots/selftest.txt || true
+          cp ~/Library/Logs/DiagnosticReports/ROMredo* shots/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: shots
