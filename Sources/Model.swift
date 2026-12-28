@@ -42,8 +42,10 @@ final class AppModel {
     var busy: String?
     var error: String?
 
-    static let romTypes = ["nds", "dsi", "srl", "gba", "gb", "gbc", "nes", "sfc", "smc", "z64", "n64", "v64",
-                           "iso", "gcm", "rvz", "wbfs", "wia", "ciso", "3ds", "cci", "cia", "nsp", "xci", "vb"]
+    static let romTypes = ["nds", "dsi", "srl", "ids", "gba", "gb", "gbc", "nes", "fds", "unf", "unif",
+                           "sfc", "smc", "fig", "swc", "z64", "n64", "v64", "ndd", "vb", "vboy",
+                           "gcm", "tgc", "wbfs", "wad", "iso", "rvz", "wia", "gcz", "ciso",
+                           "3ds", "3dz", "cci", "cxi", "cia", "nsp", "xci", "nro", "nca", "nso"]
 
     func insert(_ picked: URL) {
         busy = "Reading cartridge..."

@@ -1,5 +1,6 @@
 """Patch engine tests. Reference patches come from xdelta3 and RomPatcher.js when present
 (set ROMPATCHER_DIR); small hand-built patches always run."""
+import pathlib
 import json
 import os
 import random
@@ -155,6 +156,13 @@ class HandMade(Base):
         gba[0xAC:0xB0] = b"BPEE"
         info = identify.identify(self.file("a.gba", bytes(gba)))
         self.assertEqual((info["console"], info["code"]), ("Game Boy Advance", "BPEE"))
+        # the extension wins, even over a header that looks like something else
+        for ext, console in identify.EXTENSIONS.items():
+            self.assertEqual(identify.console_of(bytes(gba), ext)[0], console, ext)
+        self.assertEqual(identify.console_of(b"", ".iso")[0], "Unknown")
+        swift = pathlib.Path(__file__).resolve().parents[1].joinpath("Sources", "Model.swift").read_text()
+        for ext in list(identify.EXTENSIONS) + ["." + e for e in identify.SHARED_EXTS if e != "bin"]:
+            self.assertIn(f'"{ext[1:]}"', swift)
         n64 = bytearray(0x40)
         n64[:4] = b"\x80\x37\x12\x40"
         n64[0x3B:0x3F] = b"CZLE"
